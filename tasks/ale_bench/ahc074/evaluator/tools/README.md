@@ -25,7 +25,7 @@ For those who are not familiar with the Rust language environment, we have prepa
 The following examples assume that you will be working in the directory where this README is located.
 
 ## Input Generation
-The `in` directory contains pre-generated input files for seed=0-99.
+The `in` directory contains pre-generated input files for seed=0-49.
 If you want more inputs, prepare `seeds.txt` which contains a list of random seeds (unsigned 64bit integers) and execute the following command.
 ```
 cargo run -r --bin gen seeds.txt
@@ -120,7 +120,7 @@ Rust言語の環境構築が面倒な方向けに、[Windows用のコンパイ�
 以下の実行例では、このREADMEが置かれているディレクトリに移動して作業することを想定しています。
 
 ## 入力生成
-`in` ディレクトリに予め生成された seed=0~99 に対する入力ファイルが置かれています。
+`in` ディレクトリに予め生成された seed=0~49 に対する入力ファイルが置かれています。
 より多くの入力が欲しい場合は、`seeds.txt` に欲しい入力ファイルの数だけ乱数seed値(符号なし64bit整数値)を記入し、以下のコマンドを実行します。
 ```
 cargo run -r --bin gen seeds.txt

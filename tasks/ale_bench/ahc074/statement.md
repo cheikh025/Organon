@@ -124,9 +124,9 @@ $a_r$ is the item number for order $r$.
 Local evaluation in this folder
 --------
 - `evaluator/tools/` is the official tool source (`src/lib.rs` holds the generator, the judge and the score). `evaluator/bin/windows/` holds the official Windows `gen.exe` and `tester.exe`. Elsewhere, build them with `cargo build -r --manifest-path evaluator/tools/Cargo.toml`.
-- `evaluator/in/` holds the official inputs for seeds 0-99. More inputs: write seeds in a file, one per line, and run `gen <seeds file>`; it writes `in/0000.txt`, `in/0001.txt`, … in the current folder, numbered by line in the file, not by seed.
+- `evaluator/in/` holds the official inputs for seeds 0-49. More inputs: write seeds in a file, one per line, and run `gen <seeds file>`; it writes `in/0000.txt`, `in/0001.txt`, … in the current folder, numbered by line in the file, not by seed.
 - One case by hand: `tester <your program> < evaluator/in/0000.txt > out.txt` prints `Score = <absolute score>` to stderr.
-- The evaluator compiles the program with `g++ -std=gnu++23 -O2 -DONLINE_JUDGE -DATCODER -march=native` (AtCoder uses C++23, GCC 15.2.0), plays all 100 inputs through the official tester, and reports the mean absolute score (lower is better; its `combined_score` is minus that mean) with each case's score. A program that is invalid, ends abnormally or takes more than 2.0 s on any case fails as a whole. The program may not open files or run other programs: the judge gives input only on standard input.
+- The evaluator compiles the program with `g++ -std=gnu++23 -O2 -DONLINE_JUDGE -DATCODER -march=native` (AtCoder uses C++23, GCC 15.2.0), plays the 50 inputs for seeds 0-49 through the official tester, and reports the mean absolute score (lower is better; its `combined_score` is minus that mean) with each case's score. A program that is invalid, ends abnormally or takes more than 2.0 s on any case fails as a whole. The program may not open files or run other programs: the judge gives input only on standard input.
 
 Problem constraints:
 time_limit=2.0 memory_limit=1073741824

@@ -1,7 +1,7 @@
 """AHC074 (Layered Barcode Display) evaluator.
 
 Compiles the C++ program with the flags in config.json, then plays the inputs in ./in/ whose seed
-lies in the config's "seeds" range (all of the official seeds 0-99 when it is absent) through the official interactive tester, one tester process per case and
+lies in the config's "seeds" range (all of the official seeds 0-49 when it is absent) through the official interactive tester, one tester process per case and
 several cases at once. The absolute score of a case is 2KE + T (lower is better); the result's
 combined_score is minus the mean absolute score, so higher is better for the search.
 
