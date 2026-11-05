@@ -1,7 +1,7 @@
 """AHC074 (Layered Barcode Display) evaluator.
 
-Compiles the C++ program with the flags in config.json, then plays every input in ./in/ (the
-official seeds 0-99) through the official interactive tester, one tester process per case and
+Compiles the C++ program with the flags in config.json, then plays the inputs in ./in/ whose seed
+lies in the config's "seeds" range (all of the official seeds 0-99 when it is absent) through the official interactive tester, one tester process per case and
 several cases at once. The absolute score of a case is 2KE + T (lower is better); the result's
 combined_score is minus the mean absolute score, so higher is better for the search.
 
@@ -129,6 +129,9 @@ def evaluate(program_path):
         return {"error": f"the program uses {found.group(1)}: it may not reach files or other programs; "
                          "the judge gives input only on standard input"}
     cases = sorted((HERE / CONFIG["inputs"]).glob("*.txt"))
+    if CONFIG.get("seeds"):
+        low, high = CONFIG["seeds"]
+        cases = [case for case in cases if low <= int(case.stem) <= high]
     if not cases:
         return {"error": f"no inputs in {HERE / CONFIG['inputs']}"}
     limit = float(CONFIG["time_limit_s"])
